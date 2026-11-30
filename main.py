@@ -35,6 +35,11 @@ assert len(ENTRY.strip().encode("utf-8")) <= 140, "entry must be <=140 bytes"
 assert ENTRY.strip(), "entry must not be only white space"
 assert "\n" not in ENTRY.strip(), "entry must be a single line"
 assert ENTRY == ENTRY.strip(), "entry must not start or end with space"
+# The brief requires a star rating out of five: self-check that the
+# rating is actually present, so a future edit cannot silently drop it.
+assert ("★" in ENTRY) or ("stars" in ENTRY.lower()), (
+    "entry must carry a star rating out of five"
+)
 
 def main() -> None:
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
